@@ -1,0 +1,29 @@
+# Environment and local secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# OS and editor artifacts
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*.local
+
+# Logs, raw diagnostics, profiles, and local scratch
+*.log
+*.cpuprofile
+*.heapprofile
+*.heapsnapshot
+tmp/
+scratch/
+
+# Common dependency and build outputs (adjust for your stack)
+node_modules/
+dist/
+build/
+target/
+.venv/
+__pycache__/
+coverage/

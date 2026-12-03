@@ -1,0 +1,8 @@
+# Project-level Codex CLI configuration.
+# Applies once this repository is marked trusted in Codex.
+#
+# Raises the cumulative root + nested AGENTS.md byte budget above the 32 KiB
+# (32768-byte) default as a safety buffer so project-specific commands, layer
+# boundaries, and nested <package>/AGENTS.md files are not silently clipped.
+# Keep AGENTS.md concise anyway for adherence and for tools with fixed caps.
+project_doc_max_bytes = 65536

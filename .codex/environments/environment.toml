@@ -1,0 +1,7 @@
+# Worktree setup configuration for Codex-compatible environments.
+# Update `name` when bootstrapping a new project from this skeleton.
+version = 1
+name = "ProjectCore"
+
+[setup]
+script = "bash bin/setup_worktree.sh"
