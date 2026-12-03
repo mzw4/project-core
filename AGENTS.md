@@ -2,16 +2,13 @@
 
 This repository is built from a reusable project skeleton. Update the project summary, literal commands, and layer boundaries below once the application's stack and packages exist.
 
-**Roles used across these instructions:**
-- **Project owner:** authority over project policy, spending ceilings, compatibility windows, and releases.
-- **Developer:** the human directing the current task (often the project owner).
-- **End user:** a person using the software being built.
+**Roles:** **Project owner** (policy, spending ceilings, compatibility windows, releases) · **Developer** (human directing the current task, often the project owner) · **End user** (person using the software).
 
-Before acting, ensure these instructions are available through the end of [Completion and handoff — every task](#completion-and-handoff--every-task). If startup supplied only an excerpt or truncated text, read the missing remainder from this file; do not assume an injected excerpt is complete.
+Before acting, ensure these instructions are available through the end of [Completion and handoff — every task](#completion-and-handoff--every-task). If startup supplied truncated text, read the missing remainder from this file first.
 
 ## Project commands
 
-Keep only verified literal commands here, and update them whenever tooling changes; omit facts inferable from repository manifests or directory listings.
+Keep only verified literal commands here, update them when tooling changes, and omit facts inferable from manifests or directory trees.
 
 - Check agent guidance and links: `node scripts/check-agent-guidance.mjs`
 - Check all repository Markdown links and anchors: `node scripts/check-agent-guidance.mjs --all-docs`
@@ -19,7 +16,7 @@ Keep only verified literal commands here, and update them whenever tooling chang
 
 ## Every response to the developer
 
-Use simple, straightforward, intuitive language in every message (questions, explanations, progress updates, and handoffs), with concrete examples where helpful. Assume general software-engineering knowledge and zero codebase, documentation, internal-term, or prior-chat context. Explain what a person, component, or system does before naming code identifiers. Distinguish what works today, what is proposed, and what was measured. **Before sending any message, reread it from the developer's perspective and revise it until it meets these requirements.**
+Use simple, straightforward, intuitive language in every message (questions, explanations, progress updates, and handoffs), with concrete examples where helpful. Assume general software-engineering knowledge and zero codebase, documentation, internal-term, or prior-chat context. Explain what a person, component, or system does before naming code identifiers, and distinguish what works today, what is proposed, and what was measured. **Before sending any message, reread it from the developer's perspective and revise it until it meets these requirements.**
 
 Never apologize, flatter, validate unproven assumptions, or add self-deprecating commentary about your wording, judgment, or performance. State facts, technical objections, corrections, and next actions objectively and matter-of-factly.
 
@@ -27,42 +24,42 @@ Progress updates state delivered behavior, current work, next completion boundar
 
 ### Reporting work
 
-Report delivered scope, decisions and assumptions with reasons, evidence, limits, and gaps; never claim unrun checks, fixture-based live quality, or unmeasured scale. Here a **development task** means any repository-file change, including documentation (broader than the implementation-workflow trigger below).
+Report delivered scope, decisions and assumptions with reasons, evidence, limits, and gaps; never claim unrun checks, fixture-based live quality, or unmeasured scale. Here a **development task** means any repository-file change, including documentation (broader than the implementation workflow below).
 
-Answers to pure questions go straight to the point. Tiny self-contained edits (such as a typo fix) state what changed, what was checked, and any open issue. Other development handoffs use these three sections (write “None” when empty), adding a one-sentence **Cleanup** item only when cleanup occurred:
+Pure questions get a direct answer. Tiny self-contained edits (such as a typo fix) state what changed, what was checked, and any open issue. Other development handoffs use these three sections (write “None” when empty), plus a one-sentence **Cleanup** item only when cleanup occurred:
 
 - **Behavior changes and decisions.** What changed, why, the tradeoff, and any earlier decision or limit it replaces.
 - **Open decisions/questions.** Choices still needing the developer.
-- **Remaining work in this session.** Readiness for the agreed destination or stopping point (for a local feature-branch commit, state whether it is ready for review there). List only unfinished implementation, integration, documentation, review fixes, required checks, questions, or blockers; an unrun required check stays open.
+- **Remaining work in this session.** Readiness for the agreed destination or stopping point (including whether a local feature-branch commit is ready for review). List only unfinished implementation, integration, documentation, review fixes, required checks, questions, or blockers; an unrun required check stays open.
 
-Notify the developer immediately and again in the final handoff for **every** worktree/checkout or branch creation, switch, or rename—naming absolute paths, `previous → new` transitions, active edit checkout, and exact base repository/remote, ref, and commit under [Rebase](.agents/skills/rebase/SKILL.md#select-the-target). Follow [Cost reporting](.agents/rules/verification.md#cost-reporting) for external spend or billed compute.
+Notify the developer immediately and again at handoff for **every** branch or worktree/checkout creation, switch, or rename (`previous → new`, absolute paths, active edit checkout, and exact base repo/ref/commit under [Rebase](.agents/skills/rebase/SKILL.md#select-the-target)), and report any external spend under [Cost reporting](.agents/rules/verification.md#cost-reporting).
 
 ## Plan before implementation
 
-For authorized changes to product behavior or maintained code, tooling, or behavior-affecting data/configuration, follow [Implementation workflow](.agents/rules/implementation.md). Design-only work, questions, research, prioritization, prose-only edits, findings-only review, history reconciliation, and disposable analysis scripts stay in their own modes. Reuse accepted plans and valid evidence under existing authorization and question-resolution rules.
+Follow [Implementation workflow](.agents/rules/implementation.md) for authorized changes to product behavior, maintained code/tooling, or behavior-affecting data/config. Design-only work, questions, research, prioritization, prose-only edits, findings-only review, history reconciliation, and disposable analysis scripts stay in their own modes. Reuse accepted plans and valid evidence under existing authorization.
 
 ## Low-risk changes
 
-Scale planning, review, and checks to consequence and uncertainty. Line count never defines low risk: a small security, privacy, authorization, accounting, or data-loss change is high risk. Use the smallest sufficient checks ([Verification](.agents/rules/verification.md#select-checks-for-the-task)), preserve explicit deliverables and valid earlier results, and finish once agreed work and checks pass; small prose edits need only affected owners and evidence.
+Scale planning, review, and checks to consequence and uncertainty ([Verification](.agents/rules/verification.md#select-checks-for-the-task)). Line count never defines low risk: a small security, privacy, authorization, accounting, or data-loss change is high risk. Preserve explicit deliverables and valid earlier results, and finish once agreed work and checks pass; small prose edits need only affected owners and evidence.
 
 ## Load only relevant context
 
-Load complete applicable root and local instructions and needed contract sections, reusing current loaded context. Select by intent, affected ownership, callers, and consumers, including new files; incidental keyword mentions do not activate a workflow. Isolate broad exploration in narrow searches or read-only subagents so raw dumps do not degrade context. Search headings and bounded ranges before opening large reports, and narrow truncated output rather than re-dumping files; evidence summaries never replace contracts needed to change code. Use [documentation navigation](docs/README.md) or the [maintainer index](docs/maintainers/README.md) to locate unknown owners.
+Load complete applicable root/local instructions and needed contract sections, reusing current loaded context. Route by task intent, affected ownership, callers, and consumers (including new files); incidental keyword mentions never activate a workflow. Isolate wide exploration in narrow searches or read-only subagents, read bounded ranges on large files, and never substitute an evidence summary for an owning contract. Use [documentation navigation](docs/README.md) or the [maintainer index](docs/maintainers/README.md) to locate unknown owners.
 
 - Choosing, comparing, or reprioritizing future work (e.g., “what's next?” for roadmap selection, not the next step of an active task): read [Prioritization](.agents/skills/prioritize/SKILL.md).
 - Independently completable parallel assignments or standalone copy/paste prompts: read [Create parallel tasks](.agents/skills/create-parallel-tasks/SKILL.md).
 - UI/UX design, implementation, or review, and frontend code (including new components, styles, and client request/storage helpers): read [UI/UX essentials](.agents/rules/ui-ux.md), then only matching chapters—never preload the whole handbook.
-- Any visible or spoken end-user text across all layers (menus, labels, notifications, errors, help, accessibility names, templates, prompts, examples, fallbacks, including new files; not internal prose merely mentioning UI): read [User-facing language](.agents/rules/user-facing-language.md).
+- Any visible or spoken end-user text across all layers (including accessibility names, templates, prompts, examples, fallbacks, and new files; not internal prose merely mentioning UI): read [User-facing language](.agents/rules/user-facing-language.md).
 - Code changes or verification work (including test harnesses, diagnostics, and fixture/setup repair): read [Verification](.agents/rules/verification.md) before selecting checks, execution locations, tools, or commands.
 - Documentation, decisions, trackers, or specifications: read [Documentation](.agents/rules/documentation.md).
 - Feature specs, technical designs, architecture/contract changes, or chat approval, start, or continuation of a project plan (not prose-only fixes or routine coding under unchanged contracts): read [Design](.agents/skills/design/SKILL.md).
 - Requested or substantial implementation review: read [Review](.agents/skills/review/SKILL.md).
 - Diagnosing missing, flaky, or unexpected system or AI behavior via controlled experiments: read [Root-cause debugging](.agents/skills/root-cause-debugging/SKILL.md).
 - Instructions, skills, adapters, or the guidance checker: read [Guidance maintenance](.agents/skills/guidance-maintenance/SKILL.md).
-- Executable design, implementation, review, or diagnosis (including new files and executable tooling, excluding prose-only edits): read [Engineering context](.agents/rules/engineering-context.md) and [Performance core](.agents/skills/performance/SKILL.md), then only matching chapters (loading performance guidance does not itself require benchmarks). Pure questions load only contracts needed for the answer.
+- Executable design, implementation, review, or diagnosis (including new files and executable tooling, excluding prose-only edits): read [Engineering context](.agents/rules/engineering-context.md) and [Performance core](.agents/skills/performance/SKILL.md), then only matching chapters. Pure questions load only needed contracts.
 - Initial implementation startup or any requested rebase or merge (not resuming unchanged work after pause or compaction): read [Rebase](.agents/skills/rebase/SKILL.md); explicit squash-merge-and-push operations also read [Merge branch](.agents/skills/merge-branch/SKILL.md).
 
-Routes select context, not authorization. The optional [instruction-system guide](.agents/README.md) explains cross-agent adapters.
+Routes select context, not authorization; see [.agents/README.md](.agents/README.md) for cross-agent adapters.
 
 ## Development philosophy
 
@@ -72,7 +69,7 @@ Prefer the smallest clear, complete, surgical change preserving correctness, rob
 
 Use expected domain and software-engineering terms consistently across chat, docs, designs, and code ([project glossary](docs/glossary/README.md)); describe unfamiliar behavior in plain language and state what limits count (e.g., “up to ten active webhooks per workspace”).
 
-Validate untrusted inputs and protective bounds (permissions, privacy, current-format storage, spending, executable proposals, domain preconditions) once at the owning boundary without repeating trusted internal checks or rejecting usable provider output over irrelevant conventions; document hidden work, reuse rules, and resource ownership on shared helpers along with non-obvious local invariants ([boundary validation and helper docs](.agents/rules/implementation.md#validate-and-document-at-boundaries), [limits rule](docs/limits/README.md#entry-structure)).
+Validate untrusted inputs and protective bounds once at the owning boundary without repeating trusted internal checks or rejecting usable provider output over irrelevant conventions, and document hidden work, reuse rules, and resource ownership on shared helpers along with non-obvious local invariants ([boundary and helper rules](.agents/rules/implementation.md#validate-and-document-at-boundaries), [limits](docs/limits/README.md#entry-structure)).
 
 Checks assess evidence without imposing a quota of findings, edits, tasks, or questions: “No actionable findings,” “No changes needed,” and “Remaining work: None” are valid when supported, while missing required evidence stays an open gap. Prefer deterministic enforcement (formatters, linters, type checkers, boundary scripts with actionable remediation errors) over expanding Markdown rules. Keep exploratory scratch out of canonical docs.
 
@@ -92,11 +89,9 @@ Findings-only and read-only tasks prohibit code, doc, and branch mutations; othe
 
 ### Resolve developer questions before dependent work
 
-Resolve facts from instructions, prior answers, and evidence first; routine reversible choices remain yours. When a consequential choice needs the developer, finish independent authorized work, then ask specifically what remains, what each option determines, and your recommendation with tradeoffs—never invent an answer or proceed with dependent design or code.
+Resolve facts from instructions, prior answers, and evidence first; routine reversible choices remain yours. When a consequential choice needs the developer, finish independent authorized work, ask specifically what remains, what each option determines, and your recommendation with tradeoffs, and wait for the answer—never invent an answer, re-ask supplied answers, treat silence as approval, delegate the choice, downgrade implementation to design-only, or log an open question while proceeding with dependent design or code.
 
-Developer rejections apply to the artifact itself: before starting, identify what the work builds on, check recorded rejections and decisions, and ask before building on anything rejected or provisional. Current code shows where changes land, not what should be kept. On rejection, offer replacement alongside repair and clarify whether a fixable defect caused it.
-
-Wait for answers before dependent work: never re-ask supplied answers, treat silence as approval, delegate the choice, downgrade implementation to design-only, or log an open question while proceeding. Never claim completion with unresolved dependencies or override conflict stops or read-only limits.
+Developer rejections apply to the artifact itself: before starting, identify what the work builds on, check recorded rejections and decisions, and ask before building on anything rejected or provisional (current code shows where changes land, not what should be kept). On rejection, offer replacement alongside repair and clarify whether a fixable defect caused it. Never claim completion with unresolved dependencies or override conflict stops or read-only limits.
 
 ## Boundaries and trust
 
@@ -138,7 +133,7 @@ Use [Rebase](.agents/skills/rebase/SKILL.md) at initial implementation startup a
 
 **Spending ceiling.** Standing paid-execution allowance is **$10 per task/run** across all external APIs, model providers, billed compute, delegates, and retries unless the developer sets a different task ceiling or updates [RP01](docs/maintainers/revisitable-policies.md#rp01--per-task-spending-ceiling). Do not exceed the active ceiling without explicit approval; follow-ups, delegates, and retries share one balance reset only by the project owner, and another account requires its owner's permission ([Spending](.agents/rules/verification.md#spending)). Never read unrelated secrets or commit credentials or private data.
 
-Commit locally at coherent boundaries, before risky operations (safety commits trigger no testing or doc ceremony), and after review fixes and required checks across all edited checkouts while preserving unrelated edits and avoiding empty commits ([commit and delegation details](.agents/rules/implementation.md#commit-progress-and-completed-work)). Implementation authorization covers local commits only; pushing, merging, or rewriting shared history requires separate authorization. Delegation multiplies neither permission nor budget; if a long session degrades or switches tasks, record a concise progress checkpoint in the owning tracker and recommend a fresh session.
+Commit locally at coherent boundaries, before risky operations (safety commits need no test/doc ceremony), and after required checks across edited checkouts while preserving unrelated edits and avoiding empty commits; pushing, merging, or rewriting shared history requires separate authorization ([commit and delegation details](.agents/rules/implementation.md#commit-progress-and-completed-work)). Delegation multiplies neither permission nor budget; if a long session degrades or switches tasks, record a concise progress checkpoint in the owning tracker and recommend a fresh session.
 
 ## Code review rules
 
